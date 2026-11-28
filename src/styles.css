@@ -308,7 +308,8 @@ body {
 
 .col-actions {
   text-align: right;
-  width: 120px;
+  width: 140px;
+  white-space: nowrap;
 }
 
 .icon-btn {
@@ -320,6 +321,8 @@ body {
   cursor: pointer;
   display: inline-flex;
   margin-left: 4px;
+  flex-shrink: 0;
+  vertical-align: middle;
 }
 
 .icon-btn:hover {
