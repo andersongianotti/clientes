@@ -2,7 +2,7 @@ import type { Cliente, ClienteForm, Endereco } from './types';
 
 const API_BASE =
   import.meta.env.VITE_API_URL ||
-  'https://api-busca-dados-anderson-gianotti-dev.apps.rm1.0a51.p1.openshiftapps.com';
+  'https://clientes-api-anderson-gianotti-dev.apps.rm1.0a51.p1.openshiftapps.com';
 
 async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   const response = await fetch(`${API_BASE}${path}`, {
@@ -43,22 +43,22 @@ function toPayload(form: ClienteForm) {
 }
 
 export const api = {
-  listarClientes: () => request<Cliente[]>('/api/v1/usuarios'),
+  listarClientes: () => request<Cliente[]>('/api/v1/clientes'),
 
   criarCliente: (form: ClienteForm) =>
-    request<Cliente>('/api/v1/usuarios', {
+    request<Cliente>('/api/v1/clientes', {
       method: 'POST',
       body: JSON.stringify(toPayload(form)),
     }),
 
   atualizarCliente: (id: string, form: ClienteForm) =>
-    request<Cliente>(`/api/v1/usuarios/${id}`, {
+    request<Cliente>(`/api/v1/clientes/${id}`, {
       method: 'PUT',
       body: JSON.stringify(toPayload(form)),
     }),
 
   excluirCliente: (id: string) =>
-    request<void>(`/api/v1/usuarios/${id}`, { method: 'DELETE' }),
+    request<void>(`/api/v1/clientes/${id}`, { method: 'DELETE' }),
 
   buscarCep: (cep: string) => request<Endereco>(`/api/v1/cep/${cep}`),
 };
